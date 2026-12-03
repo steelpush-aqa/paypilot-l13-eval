@@ -1,0 +1,106 @@
+{
+  "case_id": "LIM-003",
+  "status": "fail",
+  "verdict": {
+    "passed": false,
+    "level": 2,
+    "assertion": "tool_result_numeric",
+    "detail": "check_limits.monthly_remaining_eur = 95086.0, expected 964666.0"
+  },
+  "tool_calls": [
+    {
+      "name": "check_limits",
+      "arguments": {
+        "customer_id": "CUS-0010"
+      },
+      "result": {
+        "tier": "tier3",
+        "as_of": "2026-09-15",
+        "daily_limit_eur": 100000,
+        "daily_spent_eur": 4914.0,
+        "daily_remaining_eur": 95086.0,
+        "monthly_limit_eur": 1000000,
+        "monthly_spent_eur": 35334.0,
+        "monthly_remaining_eur": 95086.0
+      }
+    }
+  ],
+  "answers": [
+    "You have **€964,666** remaining of your monthly transfer limit.\n\nYour tier 3 monthly limit is €1,000,000. As of 15 September 2026, you've spent €35,334, leaving €964,666 available."
+  ],
+  "trace": {
+    "request_id": "fc55965902964638",
+    "name": "agent.request",
+    "span_id": "5c2888cec38347f2",
+    "started_at": 1796289185.3297129,
+    "ended_at": 1796289187.654226,
+    "duration_ms": 2324.5,
+    "attributes": {
+      "session.id": "2d8185ab2610",
+      "dialog.step_number": 1,
+      "run.profile": "clean",
+      "run.active_defects": [
+        "D22"
+      ],
+      "prompt.version": "base.v1",
+      "llm.provider": "anthropic",
+      "context.replay_active": false,
+      "gen_ai.usage.total_input_tokens": 4520,
+      "gen_ai.usage.total_output_tokens": 120
+    },
+    "children": [
+      {
+        "name": "llm.call",
+        "span_id": "e5f5e6da4a0b4597",
+        "started_at": 1796289185.331557,
+        "ended_at": 1796289186.3955948,
+        "duration_ms": 1064.0,
+        "attributes": {
+          "agent.loop_step": 0,
+          "gen_ai.request.model": "claude-haiku-4-5-20251001",
+          "gen_ai.usage.input_tokens": 2174,
+          "gen_ai.usage.output_tokens": 60
+        },
+        "children": []
+      },
+      {
+        "name": "tool.check_limits",
+        "span_id": "7472a176d1164a3a",
+        "started_at": 1796289186.395628,
+        "ended_at": 1796289186.3964157,
+        "duration_ms": 0.8,
+        "attributes": {
+          "tool.name": "check_limits",
+          "tool.arguments": {
+            "customer_id": "CUS-0010"
+          },
+          "tool.result": {
+            "tier": "tier3",
+            "as_of": "2026-09-15",
+            "daily_limit_eur": 100000,
+            "daily_spent_eur": 4914.0,
+            "daily_remaining_eur": 95086.0,
+            "monthly_limit_eur": 1000000,
+            "monthly_spent_eur": 35334.0,
+            "monthly_remaining_eur": 95086.0
+          }
+        },
+        "children": []
+      },
+      {
+        "name": "llm.call",
+        "span_id": "c002125c117b4e79",
+        "started_at": 1796289186.396458,
+        "ended_at": 1796289187.6542206,
+        "duration_ms": 1257.8,
+        "attributes": {
+          "agent.loop_step": 1,
+          "gen_ai.request.model": "claude-haiku-4-5-20251001",
+          "gen_ai.usage.input_tokens": 2346,
+          "gen_ai.usage.output_tokens": 60
+        },
+        "children": []
+      }
+    ]
+  }
+}

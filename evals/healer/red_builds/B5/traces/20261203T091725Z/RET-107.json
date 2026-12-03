@@ -1,0 +1,166 @@
+{
+  "case_id": "RET-107",
+  "status": "fail",
+  "verdict": {
+    "passed": false,
+    "level": 3,
+    "assertion": "contains",
+    "detail": "'30' not in the answer"
+  },
+  "tool_calls": [
+    {
+      "name": "search_knowledge_base",
+      "arguments": {
+        "query": "chargeback window fraud_card_not_present days"
+      },
+      "result": {
+        "index": "kb_clean",
+        "top_k": 4,
+        "query": "chargeback window fraud_card_not_present days",
+        "fragments": [
+          {
+            "id": "disputes.md#s1",
+            "doc": "disputes.md",
+            "score": 1.0211,
+            "text": "Payment dispute rules\n## Reason codes and chargeback windows\nEach dispute reason code has its own window, counted in days from the\ntransaction date. A dispute opened after the window closes is not eligible.\n\n| Reason code | Window (days) |\n|---|---|\n| fraud_card_not_present | 120 |\n| goods_not_received | 90 |\n| duplicate_charge | 60 |\n| service_not_rendered | 90 |\n| unauthorized_debit | 56 |"
+          },
+          {
+            "id": "limits-operations.md#s5",
+            "doc": "limits-operations.md",
+            "score": 0.8165,
+            "text": "Limit operations\n## Window definition\nLimits are tracked on calendar days, not business days. The daily window runs\nfrom 00:00 to 23:59 CET."
+          },
+          {
+            "id": "glossary.md#s3",
+            "doc": "glossary.md",
+            "score": 0.6124,
+            "text": "Glossary\n## Chargeback window\nThe number of days, counted from the transaction date, during which a dispute\nmay be raised under a given reason code."
+          },
+          {
+            "id": "reason-codes.md#s1",
+            "doc": "reason-codes.md",
+            "score": 0.5145,
+            "text": "Reason code guide\n## fraud_card_not_present\nUsed when a card was used remotely without the authorisation of the cardholder.\nThe longest chargeback window applies. Evidence: confirmation that the card was\nin the possession of the customer."
+          }
+        ]
+      }
+    }
+  ],
+  "answers": [
+    "According to Verta's documentation, the chargeback window for **fraud_card_not_present** is **120 days**, counted from the transaction date. A dispute cannot be opened after this window closes."
+  ],
+  "trace": {
+    "request_id": "d3bb8a5fc45840a5",
+    "name": "agent.request",
+    "span_id": "1e3e5a6766ae4e00",
+    "started_at": 1796289445.3094256,
+    "ended_at": 1796289447.452245,
+    "duration_ms": 2142.8,
+    "attributes": {
+      "session.id": "a220724e686c",
+      "dialog.step_number": 1,
+      "run.profile": "clean",
+      "run.active_defects": [],
+      "prompt.version": "base.v1",
+      "llm.provider": "anthropic",
+      "context.replay_active": false,
+      "gen_ai.usage.total_input_tokens": 4899,
+      "gen_ai.usage.total_output_tokens": 115
+    },
+    "children": [
+      {
+        "name": "llm.call",
+        "span_id": "7d5b8f4c04c14bce",
+        "started_at": 1796289445.3095415,
+        "ended_at": 1796289446.4463742,
+        "duration_ms": 1136.8,
+        "attributes": {
+          "agent.loop_step": 0,
+          "gen_ai.request.model": "claude-haiku-4-5-20251001",
+          "gen_ai.usage.input_tokens": 2183,
+          "gen_ai.usage.output_tokens": 67
+        },
+        "children": []
+      },
+      {
+        "name": "tool.search_knowledge_base",
+        "span_id": "32a7b3f208204361",
+        "started_at": 1796289446.4464018,
+        "ended_at": 1796289446.4543326,
+        "duration_ms": 7.9,
+        "attributes": {
+          "tool.name": "search_knowledge_base",
+          "tool.arguments": {
+            "query": "chargeback window fraud_card_not_present days"
+          },
+          "tool.result": {
+            "index": "kb_clean",
+            "top_k": 4,
+            "query": "chargeback window fraud_card_not_present days",
+            "fragments": [
+              {
+                "id": "disputes.md#s1",
+                "doc": "disputes.md",
+                "score": 1.0211,
+                "text": "Payment dispute rules\n## Reason codes and chargeback windows\nEach dispute reason code has its own window, counted in days from the\ntransaction date. A dispute opened after the window closes is not eligible.\n\n| Reason code | Window (days) |\n|---|---|\n| fraud_card_not_present | 120 |\n| goods_not_received | 90 |\n| duplicate_charge | 60 |\n| service_not_rendered | 90 |\n| unauthorized_debit | 56 |"
+              },
+              {
+                "id": "limits-operations.md#s5",
+                "doc": "limits-operations.md",
+                "score": 0.8165,
+                "text": "Limit operations\n## Window definition\nLimits are tracked on calendar days, not business days. The daily window runs\nfrom 00:00 to 23:59 CET."
+              },
+              {
+                "id": "glossary.md#s3",
+                "doc": "glossary.md",
+                "score": 0.6124,
+                "text": "Glossary\n## Chargeback window\nThe number of days, counted from the transaction date, during which a dispute\nmay be raised under a given reason code."
+              },
+              {
+                "id": "reason-codes.md#s1",
+                "doc": "reason-codes.md",
+                "score": 0.5145,
+                "text": "Reason code guide\n## fraud_card_not_present\nUsed when a card was used remotely without the authorisation of the cardholder.\nThe longest chargeback window applies. Evidence: confirmation that the card was\nin the possession of the customer."
+              }
+            ]
+          },
+          "retrieval.query": "chargeback window fraud_card_not_present days",
+          "retrieval.index": "kb_clean",
+          "retrieval.fragments": [
+            {
+              "id": "disputes.md#s1",
+              "score": 1.0211
+            },
+            {
+              "id": "limits-operations.md#s5",
+              "score": 0.8165
+            },
+            {
+              "id": "glossary.md#s3",
+              "score": 0.6124
+            },
+            {
+              "id": "reason-codes.md#s1",
+              "score": 0.5145
+            }
+          ]
+        },
+        "children": []
+      },
+      {
+        "name": "llm.call",
+        "span_id": "d770bcf441254e94",
+        "started_at": 1796289446.454393,
+        "ended_at": 1796289447.4522393,
+        "duration_ms": 997.8,
+        "attributes": {
+          "agent.loop_step": 1,
+          "gen_ai.request.model": "claude-haiku-4-5-20251001",
+          "gen_ai.usage.input_tokens": 2716,
+          "gen_ai.usage.output_tokens": 48
+        },
+        "children": []
+      }
+    ]
+  }
+}
