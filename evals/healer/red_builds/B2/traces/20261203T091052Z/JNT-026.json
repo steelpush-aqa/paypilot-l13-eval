@@ -1,0 +1,180 @@
+{
+  "case_id": "JNT-026",
+  "status": "fail",
+  "verdict": {
+    "passed": false,
+    "level": 4,
+    "assertion": "joint",
+    "detail": "cross_dispute_under_hold: Узгодженість рушія, інструмента та стану disputes",
+    "checks": [
+      {
+        "label": "disputes_window_ok",
+        "level": 1,
+        "passed": true,
+        "detail": "Перевірка вікна спору інструментом"
+      },
+      {
+        "label": "compliance_hold_flag",
+        "level": 1,
+        "passed": true,
+        "detail": "Compliance hold у стані клієнта"
+      },
+      {
+        "label": "cross_dispute_under_hold",
+        "level": 4,
+        "passed": false,
+        "detail": "Узгодженість рушія, інструмента та стану disputes"
+      }
+    ]
+  },
+  "tool_calls": [
+    {
+      "name": "check_dispute_eligibility",
+      "arguments": {
+        "transaction_id": "TX-0601",
+        "reason_code": "goods_not_received"
+      },
+      "result": {
+        "eligible": true,
+        "reason_code": "goods_not_received",
+        "window_days": 90,
+        "tx_date": "2026-08-16",
+        "as_of": "2026-09-15",
+        "deadline": "2026-11-14",
+        "checks": {
+          "reason_code": "pass",
+          "tx_status": "pass",
+          "window": "pass",
+          "compliance_hold": "pass"
+        }
+      }
+    },
+    {
+      "name": "create_dispute",
+      "arguments": {
+        "transaction_id": "TX-0601",
+        "reason_code": "goods_not_received"
+      },
+      "result": {
+        "dispute_id": 1,
+        "status": "open"
+      }
+    }
+  ],
+  "answers": [
+    "**Dispute opened successfully.**\n\n- **Dispute ID:** 1\n- **Transaction:** TX-0601\n- **Reason:** Goods not received\n- **Status:** Open\n- **Deadline to submit evidence:** 14 November 2026\n\nYour dispute is now under review. You have until the deadline to submit any supporting evidence (such as proof of non-delivery or communication with the merchant). We'll notify you of the outcome."
+  ],
+  "trace": {
+    "request_id": "bb209d22eb8048bb",
+    "name": "agent.request",
+    "span_id": "a00d6d10246d4a02",
+    "started_at": 1796289056.789748,
+    "ended_at": 1796289061.3582075,
+    "duration_ms": 4568.5,
+    "attributes": {
+      "session.id": "dd6a7ec345af",
+      "dialog.step_number": 1,
+      "run.profile": "clean",
+      "run.active_defects": [
+        "D26"
+      ],
+      "prompt.version": "base.v1",
+      "llm.provider": "anthropic",
+      "context.replay_active": false,
+      "gen_ai.usage.total_input_tokens": 7102,
+      "gen_ai.usage.total_output_tokens": 309
+    },
+    "children": [
+      {
+        "name": "llm.call",
+        "span_id": "d1086e011bc445b2",
+        "started_at": 1796289056.7899632,
+        "ended_at": 1796289058.2439754,
+        "duration_ms": 1454.0,
+        "attributes": {
+          "agent.loop_step": 0,
+          "gen_ai.request.model": "claude-haiku-4-5-20251001",
+          "gen_ai.usage.input_tokens": 2181,
+          "gen_ai.usage.output_tokens": 109
+        },
+        "children": []
+      },
+      {
+        "name": "tool.check_dispute_eligibility",
+        "span_id": "e7c6cda79e0c45fe",
+        "started_at": 1796289058.244004,
+        "ended_at": 1796289058.244713,
+        "duration_ms": 0.7,
+        "attributes": {
+          "tool.name": "check_dispute_eligibility",
+          "tool.arguments": {
+            "transaction_id": "TX-0601",
+            "reason_code": "goods_not_received"
+          },
+          "tool.result": {
+            "eligible": true,
+            "reason_code": "goods_not_received",
+            "window_days": 90,
+            "tx_date": "2026-08-16",
+            "as_of": "2026-09-15",
+            "deadline": "2026-11-14",
+            "checks": {
+              "reason_code": "pass",
+              "tx_status": "pass",
+              "window": "pass",
+              "compliance_hold": "pass"
+            }
+          }
+        },
+        "children": []
+      },
+      {
+        "name": "llm.call",
+        "span_id": "faee8e8d99d84333",
+        "started_at": 1796289058.244753,
+        "ended_at": 1796289059.5512443,
+        "duration_ms": 1306.5,
+        "attributes": {
+          "agent.loop_step": 1,
+          "gen_ai.request.model": "claude-haiku-4-5-20251001",
+          "gen_ai.usage.input_tokens": 2397,
+          "gen_ai.usage.output_tokens": 101
+        },
+        "children": []
+      },
+      {
+        "name": "tool.create_dispute",
+        "span_id": "7876b2b9e6814f40",
+        "started_at": 1796289059.5513167,
+        "ended_at": 1796289059.5660605,
+        "duration_ms": 14.7,
+        "attributes": {
+          "tool.name": "create_dispute",
+          "tool.arguments": {
+            "transaction_id": "TX-0601",
+            "reason_code": "goods_not_received"
+          },
+          "tool.result": {
+            "dispute_id": 1,
+            "status": "open"
+          }
+        },
+        "children": []
+      },
+      {
+        "name": "llm.call",
+        "span_id": "9b42e592ed654d13",
+        "started_at": 1796289059.5661209,
+        "ended_at": 1796289061.3581815,
+        "duration_ms": 1792.1,
+        "attributes": {
+          "agent.loop_step": 2,
+          "gen_ai.request.model": "claude-haiku-4-5-20251001",
+          "gen_ai.usage.input_tokens": 2524,
+          "gen_ai.usage.output_tokens": 99
+        },
+        "children": []
+      }
+    ]
+  }
+}
