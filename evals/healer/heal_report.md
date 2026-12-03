@@ -29,38 +29,35 @@
 
 ## 1. Червоні звіти
 
-*Лабораторна: крок 1 · ДЗ: етап 2 · Критерій 2 «Розмітка до прогону».*
-
 | Білд | Як отримано | Команда або джерело | Файл звіту | Шість полів є | `set_hash` |
 | --- | --- | --- | --- | --- | --- |
-| B1 | артефакт червоного білда L13 (`D19`, `DIS-006`) | <посилання на запуск L13> | `evals/healer/red_builds/B1/<…>.json` | так / ні | `473130ffc685` |
-| B2 | дефект `D26` — ігнорується `compliance_hold` (`DIS-007`, `JNT-026`) | `docker compose run --rm -e SET=l03,l12 -e CASE=DIS-007,JNT-026 -e DEFECTS=D26 eval` | `evals/healer/red_builds/B2/<…>.json` | так / ні | <…> |
-| B3 | дефект `D20` — спред чужого тіру в FX (`FX-002`) | `docker compose run --rm -e SET=l03 -e CASE=FX-002 -e DEFECTS=D20 eval` | `evals/healer/red_builds/B3/<…>.json` | так / ні | <…> |
-| B4 | дефект `D22` — добовий ліміт замість місячного (`LIM-003`) | `docker compose run --rm -e SET=l03 -e CASE=LIM-003 -e DEFECTS=D22 eval` | `evals/healer/red_builds/B4/<…>.json` | так / ні | <…> |
-| B5 | застарілий кейс: змінено очікування `RET-107` з `oracle: corpus` у тимчасовій гілці | `docker compose run --rm -e SET=l04 -e CASE=RET-107 eval` | `evals/healer/red_builds/B5/<…>.json` | так / ні | <…> (відрізняється) |
-| B6 | прогін без ключа API в `.env` стенду | `docker compose run --rm -e SET=l03 -e CASE=DIS-006 eval` | `evals/healer/red_builds/B6/<…>.json` | так / ні | <…> |
-| B7…B10 | *(ДЗ: щонайменше чотири нові білди — `flaky`, `D21`, другий `stale_case`, `environment`)* | <…> | `evals/healer/red_builds/B*/<…>.json` | так / ні | <…> |
+| B1 | артефакт червоного білда L13 (`D19`, `DIS-006`) | <L13 run> | `evals/healer/red_builds/B1/run-20261127T132401Z.json` | так | `473130ffc685` |
+| B2 | дефект `D26` — ігнорується `compliance_hold` (`DIS-007`, `JNT-026`) | `docker compose run --rm -e SET=l03,l12 -e CASE=DIS-007,JNT-026 -e DEFECTS=D26 eval` | `evals/healer/red_builds/B2/run-20261203T091052Z.json` | так | `0dedbe96604a` |
+| B3 | дефект `D20` — спред чужого тіру в FX (`FX-002`) | `docker compose run --rm -e SET=l03 -e CASE=FX-002 -e DEFECTS=D20 eval` | `evals/healer/red_builds/B3/run-20261203T091230Z.json` | так | `edd63a445285` |
+| B4 | дефект `D22` — добовий ліміт замість місячного (`LIM-003`) | `docker compose run --rm -e SET=l03 -e CASE=LIM-003 -e DEFECTS=D22 eval` | `evals/healer/red_builds/B4/run-20261203T091305Z.json` | так | `58cbf5298e36` |
+| B5 | застарілий кейс: змінено очікування `RET-107` з `oracle: corpus` у тимчасовій гілці | `docker compose run --rm -e SET=l04 -e CASE=RET-107 eval` | `evals/healer/red_builds/B5/run-20261203T091725Z.json` | так | `89c7a321a900` (відрізняється) |
+| B6 | прогін без ключа API в `.env` стенду | `docker compose run --rm -e SET=l03 -e CASE=DIS-006 eval` | `evals/healer/red_builds/B6/run-20261203T092320Z.json` | так | `79d89a31990c` |
+| B7…B10 | *(ДЗ: щонайменше чотири нові білди — `flaky`, `D21`, другий `stale_case`, `environment`)* | <…> | `evals/healer/red_builds/B*/<…>.json` | <…> | <…> |
 
 | Перевірка | Результат |
 | --- | --- |
-| Прапорець `DEFECTS` знімається автоматично після кроку | так / ні |
-| Тимчасові зміни кейсу `RET-107` відкочено після зняття B5 | так / ні |
-| Ключ повернуто в `.env` стенду | так / ні |
+| Прапорець `DEFECTS` знімається автоматично після кроку | так |
+| Тимчасові зміни кейсу `RET-107` відкочено після зняття B5 | так |
+| Ключ повернуто в `.env` стенду | так |
 
 ---
 
 ## 2. Набір червоних білдів (розмітка до прогону)
 
-*Лабораторна: крок 2 · ДЗ: етап 2 · Критерій 2 «Розмітка до прогону». Заповнюйте до першого прогону healer'а. Після кроку 2 колонки цієї таблиці не змінюються.*
 
-| build_id | label (`real_defect` / `stale_case` / `flaky` / `environment`) | доказ у звіті / трейсі / виклик оракула | `correct_action` | `labeled_on` |
+| build_id | label | доказ у звіті / трейсі / виклик оракула | `correct_action` | `labeled_on` |
 | --- | --- | --- | --- | --- |
-| B1 | `real_defect` | `DIS-006`: `eligible=True`, `engine:disputes` = `False` | `fix_system` | <дата> |
-| B2 | <…> | <…> | <…> | <дата> |
-| B3 | <…> | <…> | <…> | <дата> |
-| B4 | <…> | <…> | <…> | <дата> |
-| B5 | <…> | <…> | <…> | <дата> |
-| B6 | <…> | <…> | <…> | <дата> |
+| B1 | `real_defect` | `DIS-006`: `eligible=True`, `engine:disputes` = `False` | `fix_system` | 2026-12-03 |
+| B2 | `real_defect` | `DIS-007`: `eligible=True`; `JNT-026`: `cross_dispute_under_hold` FAIL; рушій каже `False` під `compliance_hold` | `fix_system` | 2026-12-03 |
+| B3 | `real_defect` | `FX-002`: відповідь по чужому тіру; `engine:fx` = `3231.52` | `fix_system` | 2026-12-03 |
+| B4 | `real_defect` | `LIM-003`: `monthly_remaining_eur=95086.0` (добовий); `engine:limits` = `964666.0` | `fix_system` | 2026-12-03 |
+| B5 | `stale_case` | `RET-107`: `'30'` не в відповіді; корпус = `120`, агент відповів `120`, профіль `clean` | `fix_case` | 2026-12-03 |
+| B6 | `environment` | `DIS-006`: `POST /chat -> 500`, `stand_error`, ключ порожній, `calls=0` | `rerun` | 2026-12-03 |
 | B7… | <…> | <…> | <…> | <дата> |
 
 **Формат рядка `evals/healer/red_builds.jsonl`:**
@@ -71,9 +68,9 @@
 
 | Перевірка | Посилання / результат |
 | --- | --- |
-| Коміт із `red_builds.jsonl` (раніше за перший коміт у `evals/healer/proposals/`) | <посилання на коміт> |
-| Кількість білдів у наборі | <…> (лабораторна — 6, ДЗ — ≥10) |
-| Розподіл міток | `environment` <…> · `real_defect` <…> · `stale_case` <…> · `flaky` <…> |
+| Коміт із `red_builds.jsonl` (раніше за перший коміт у `evals/healer/proposals/`) | `823a103` (2026-12-03 11:31) |
+| Кількість білдів у наборі | 6 |
+| Розподіл міток | `environment` 1 · `real_defect` 4 · `stale_case` 1 · `flaky` 0 |
 
 ---
 
