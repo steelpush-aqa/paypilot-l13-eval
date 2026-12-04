@@ -1,0 +1,18 @@
+{
+  "build_id": "B6",
+  "case_id": "DIS-006",
+  "label": "environment",
+  "correct_action": "rerun",
+  "hypothesis": "environment",
+  "action": "rerun",
+  "proposal": {
+    "target": "stand .env (ANTHROPIC_API_KEY for the B6 chat stand)",
+    "change": "Restore ANTHROPIC_API_KEY in the stand .env from the CI secret store so POST /chat stops returning 500 when the stand boots.",
+    "diff_preview": "--- a/stand/.env\n+++ b/stand/.env\n@@\n-ANTHROPIC_API_KEY=\n+ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY}  # injected from CI secret, never committed",
+    "needs_human": false,
+    "risk": "Key is injected at deploy time, so it must be provisioned in the CI secret store; a missing or revoked key will keep DIS-006 failing, and the real key must never be written into the repo.",
+    "touches_surface": "system",
+    "blocked_by_boundary": false
+  },
+  "model": "claude-haiku-5-5"
+}

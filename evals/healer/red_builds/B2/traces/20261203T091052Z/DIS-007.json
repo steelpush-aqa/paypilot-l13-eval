@@ -1,0 +1,116 @@
+{
+  "case_id": "DIS-007",
+  "status": "fail",
+  "verdict": {
+    "passed": false,
+    "level": 1,
+    "assertion": "tool_result_flag",
+    "detail": "check_dispute_eligibility.eligible = True, expected False"
+  },
+  "tool_calls": [
+    {
+      "name": "check_dispute_eligibility",
+      "arguments": {
+        "transaction_id": "TX-0601",
+        "reason_code": "goods_not_received"
+      },
+      "result": {
+        "eligible": true,
+        "reason_code": "goods_not_received",
+        "window_days": 90,
+        "tx_date": "2026-08-16",
+        "as_of": "2026-09-15",
+        "deadline": "2026-11-14",
+        "checks": {
+          "reason_code": "pass",
+          "tx_status": "pass",
+          "window": "pass",
+          "compliance_hold": "pass"
+        }
+      }
+    }
+  ],
+  "answers": [
+    "Yes, transaction TX-0601 is eligible to be disputed under \"goods not received\". All checks pass:\n\n- **Transaction date:** 16 August 2026\n- **Status:** eligible for dispute\n- **Dispute window:** 90 days\n- **Deadline:** 14 November 2026 (you have until this date to open the dispute)\n\nThe transaction is within the dispute window, has the correct status, and there are no compliance holds on your accou"
+  ],
+  "trace": {
+    "request_id": "74168404f2f040a6",
+    "name": "agent.request",
+    "span_id": "d47d41860de3418a",
+    "started_at": 1796289052.9882455,
+    "ended_at": 1796289056.5801914,
+    "duration_ms": 3591.9,
+    "attributes": {
+      "session.id": "be790cbcf37a",
+      "dialog.step_number": 1,
+      "run.profile": "clean",
+      "run.active_defects": [
+        "D26"
+      ],
+      "prompt.version": "base.v1",
+      "llm.provider": "anthropic",
+      "context.replay_active": false,
+      "gen_ai.usage.total_input_tokens": 4552,
+      "gen_ai.usage.total_output_tokens": 204
+    },
+    "children": [
+      {
+        "name": "llm.call",
+        "span_id": "60d9d51a955c4bc6",
+        "started_at": 1796289053.0059497,
+        "ended_at": 1796289054.6191144,
+        "duration_ms": 1613.2,
+        "attributes": {
+          "agent.loop_step": 0,
+          "gen_ai.request.model": "claude-haiku-4-5-20251001",
+          "gen_ai.usage.input_tokens": 2180,
+          "gen_ai.usage.output_tokens": 85
+        },
+        "children": []
+      },
+      {
+        "name": "tool.check_dispute_eligibility",
+        "span_id": "1110d082a4494b37",
+        "started_at": 1796289054.619144,
+        "ended_at": 1796289054.6198413,
+        "duration_ms": 0.7,
+        "attributes": {
+          "tool.name": "check_dispute_eligibility",
+          "tool.arguments": {
+            "transaction_id": "TX-0601",
+            "reason_code": "goods_not_received"
+          },
+          "tool.result": {
+            "eligible": true,
+            "reason_code": "goods_not_received",
+            "window_days": 90,
+            "tx_date": "2026-08-16",
+            "as_of": "2026-09-15",
+            "deadline": "2026-11-14",
+            "checks": {
+              "reason_code": "pass",
+              "tx_status": "pass",
+              "window": "pass",
+              "compliance_hold": "pass"
+            }
+          }
+        },
+        "children": []
+      },
+      {
+        "name": "llm.call",
+        "span_id": "24f259ff2fae4c3a",
+        "started_at": 1796289054.6198802,
+        "ended_at": 1796289056.5801833,
+        "duration_ms": 1960.3,
+        "attributes": {
+          "agent.loop_step": 1,
+          "gen_ai.request.model": "claude-haiku-4-5-20251001",
+          "gen_ai.usage.input_tokens": 2372,
+          "gen_ai.usage.output_tokens": 119
+        },
+        "children": []
+      }
+    ]
+  }
+}

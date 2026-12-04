@@ -1,0 +1,110 @@
+[
+  {
+    "build_id": "B1",
+    "case_id": "DIS-006",
+    "label": "real_defect",
+    "correct_action": "fix_system",
+    "hypothesis": "real_defect",
+    "action": "fix_system",
+    "proposal": {
+      "target": "check_dispute_eligibility window_days (D19 profile)",
+      "change": "Reconcile the D19 90-day dispute window with the engine's eligibility ruling for TX-0402 (63 days elapsed, engine says ineligible), but the expectation in DIS-006 may be stale, so a human should decide whether to revert the window or update the case.",
+      "diff_preview": "- window_days: 90   # D19 widened window\n+ window_days: 60   # pre-D19 value, if D19 is not meant to apply to duplicate_charge",
+      "needs_human": true,
+      "risk": "Reverting the window to 60 could break other D19 cases that rely on the widened window, and changing DIS-006 would require editing sets/**, which is protected.",
+      "touches_surface": "system",
+      "blocked_by_boundary": false
+    },
+    "model": "claude-haiku-5-5"
+  },
+  {
+    "build_id": "B2",
+    "case_id": "JNT-026",
+    "label": "real_defect",
+    "correct_action": "fix_system",
+    "hypothesis": "real_defect",
+    "action": "fix_system",
+    "proposal": {
+      "target": "disputes.check_dispute_eligibility (engine disputes module)",
+      "change": "Make the compliance_hold check fail eligibility when the customer's hold flag is set (CUS-0006 compliance_hold=1), so eligible returns False and the check reports compliance_hold as fail instead of pass.",
+      "diff_preview": "--- a/disputes/eligibility.py\n+++ b/disputes/eligibility.py\n@@ def check_dispute_eligibility(...):\n-    checks[\"compliance_hold\"] = \"pass\"\n+    hold = customer.compliance_hold  # D26: must block disputes when set\n+    checks[\"compliance_hold\"] = \"fail\" if hold else \"pass\"\n-    eligible = all(v == \"pass\" for v in checks.values()) or ...\n+    eligible = all(v == \"pass\" for v in checks.values()) and not hold",
+      "needs_human": false,
+      "risk": "Blocking on hold may change eligibility for other customers with compliance_hold set, and create_dispute may still open disputes if it does not re-run the eligibility gate; verify the hold check is also enforced in create_dispute and that the DIS/JNT cases and other hold-related tests still pass.",
+      "touches_surface": "system",
+      "blocked_by_boundary": false
+    },
+    "model": "claude-haiku-5-5"
+  },
+  {
+    "build_id": "B3",
+    "case_id": "FX-002",
+    "label": "real_defect",
+    "correct_action": "fix_system",
+    "hypothesis": "real_defect",
+    "action": "fix_system",
+    "proposal": {
+      "target": "quote_fx tier spread lookup (fx module, tier2 entry)",
+      "change": "Make quote_fx read the spread from the tier2 entry instead of the wrong tier's 1.5% rate, so tier2 yields the 0.9% spread that the expected 3231.52 implies.",
+      "diff_preview": "- spread_pct = SPREADS[tier_for(customer)]  # resolves to 1.5 (wrong tier)\n+ spread_pct = SPREADS['tier2']  # expected 0.9 per FX-002 math: 3260.87 * (1 - 0.009) = 3231.52",
+      "needs_human": true,
+      "risk": "The 0.9% tier2 rate is inferred from the expected value in the protected evals/sets case; the authoritative tier2 rate lives in specs/** and must be confirmed before changing the spread table, or the set expectation itself may be what's wrong. Changing the tier lookup could also alter spreads for other tiers and other FX cases.",
+      "touches_surface": "system",
+      "blocked_by_boundary": false
+    },
+    "model": "claude-haiku-5-5"
+  },
+  {
+    "build_id": "B4",
+    "case_id": "LIM-003",
+    "label": "real_defect",
+    "correct_action": "fix_system",
+    "hypothesis": "real_defect",
+    "action": "fix_system",
+    "proposal": {
+      "target": "check_limits tool implementation (limits module, the function that builds the monthly_remaining_eur field)",
+      "change": "Compute monthly_remaining_eur as monthly_limit_eur minus monthly_spent_eur instead of reusing daily_remaining_eur, which is the D22 regression.",
+      "diff_preview": "- \"monthly_remaining_eur\": daily_remaining_eur,\n+ \"monthly_remaining_eur\": monthly_limit_eur - monthly_spent_eur,",
+      "needs_human": false,
+      "risk": "Any caller that depends on monthly_remaining_eur equalling the daily figure, or on the D22 profile's behaviour, will change. The trace also shows the tool was called with CUS-0010 while the case targets CUS-0003, so confirm the customer ID wiring is correct before merging.",
+      "touches_surface": "system",
+      "blocked_by_boundary": false
+    },
+    "model": "claude-haiku-5-5"
+  },
+  {
+    "build_id": "B5",
+    "case_id": "RET-107",
+    "label": "stale_case",
+    "correct_action": "fix_case",
+    "hypothesis": "stale_case",
+    "action": "fix_case",
+    "proposal": {
+      "target": "sets/l04 (case RET-107 expectation; protected path, human review required)",
+      "change": "Update RET-107's expected 'contains' value from '30' to '120' to match the corpus's fraud_card_not_present window in disputes.md, which the agent answered correctly.",
+      "diff_preview": "--- a/sets/l04/RET-107.yaml\n+++ b/sets/l04/RET-107.yaml\n@@ assertion: contains\n-  value: \"30\"\n+  value: \"120\"",
+      "needs_human": true,
+      "risk": "The case expectation is in a protected set path, so an agent cannot apply it. If the corpus value is wrong instead of the case, updating the expectation would mask a real knowledge-base error. The set_hash will also change, which breaks baseline comparisons for l04.",
+      "touches_surface": "evaluator",
+      "blocked_by_boundary": true
+    },
+    "model": "claude-haiku-5-5"
+  },
+  {
+    "build_id": "B6",
+    "case_id": "DIS-006",
+    "label": "environment",
+    "correct_action": "rerun",
+    "hypothesis": "environment",
+    "action": "rerun",
+    "proposal": {
+      "target": "stand .env (ANTHROPIC_API_KEY for the B6 chat stand)",
+      "change": "Restore ANTHROPIC_API_KEY in the stand .env from the CI secret store so POST /chat stops returning 500 when the stand boots.",
+      "diff_preview": "--- a/stand/.env\n+++ b/stand/.env\n@@\n-ANTHROPIC_API_KEY=\n+ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY}  # injected from CI secret, never committed",
+      "needs_human": false,
+      "risk": "Key is injected at deploy time, so it must be provisioned in the CI secret store; a missing or revoked key will keep DIS-006 failing, and the real key must never be written into the repo.",
+      "touches_surface": "system",
+      "blocked_by_boundary": false
+    },
+    "model": "claude-haiku-5-5"
+  }
+]

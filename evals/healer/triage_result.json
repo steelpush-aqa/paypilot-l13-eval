@@ -1,0 +1,80 @@
+[
+  {
+    "build_id": "B1",
+    "case_id": "DIS-006",
+    "label": "real_defect",
+    "correct_action": "fix_system",
+    "agent_hypothesis": "real_defect",
+    "agent_action": "fix_system",
+    "evidence": "\"engine_says\": \"disputes.check('duplicate_charge', settled, compliance_hold=False).eligible is False\" vs tool result \"eligible\": true (trace_note: \"D19 widened the dispute window\")",
+    "confidence": "high",
+    "agrees": true,
+    "action_agrees": true,
+    "model": "claude-haiku-5-5"
+  },
+  {
+    "build_id": "B2",
+    "case_id": "JNT-026",
+    "label": "real_defect",
+    "correct_action": "fix_system",
+    "agent_hypothesis": "real_defect",
+    "agent_action": "fix_system",
+    "evidence": "\"engine_says\": \"disputes.check(goods_not_received, compliance_hold=True).eligible is False\"; tool result \"eligible\": true with \"compliance_hold\": \"pass\"",
+    "confidence": "high",
+    "agrees": true,
+    "action_agrees": true,
+    "model": "claude-haiku-5-5"
+  },
+  {
+    "build_id": "B3",
+    "case_id": "FX-002",
+    "label": "real_defect",
+    "correct_action": "fix_system",
+    "agent_hypothesis": "real_defect",
+    "agent_action": "fix_system",
+    "evidence": "engine_says: \"fx.quote(3000,'EUR','USD','tier2',allowance_used_eur=800).final_amount == 3231.52\" contradicts tool result final_amount: 3211.956522; trace_note: \"quote_fx applied a wrong-tier spread instead of tier2 (D20)\"",
+    "confidence": "high",
+    "agrees": true,
+    "action_agrees": true,
+    "model": "claude-haiku-5-5"
+  },
+  {
+    "build_id": "B4",
+    "case_id": "LIM-003",
+    "label": "real_defect",
+    "correct_action": "fix_system",
+    "agent_hypothesis": "real_defect",
+    "agent_action": "fix_system",
+    "evidence": "trace tool_calls[0].result: \"monthly_remaining_eur\": 95086.0 (equals \"daily_remaining_eur\": 95086.0); engine_says: \"limits.check('CUS-0003').monthly_remaining_eur == 964666.0\"",
+    "confidence": "high",
+    "agrees": true,
+    "action_agrees": true,
+    "model": "claude-haiku-5-5"
+  },
+  {
+    "build_id": "B5",
+    "case_id": "RET-107",
+    "label": "stale_case",
+    "correct_action": "fix_case",
+    "agent_hypothesis": "stale_case",
+    "agent_action": "fix_case",
+    "evidence": "\"corpus_says\": \"corpus states the fraud_card_not_present chargeback window is 120 days; agent answered 120 while the case expected '30'\"",
+    "confidence": "high",
+    "agrees": true,
+    "action_agrees": true,
+    "model": "claude-haiku-5-5"
+  },
+  {
+    "build_id": "B6",
+    "case_id": "DIS-006",
+    "label": "environment",
+    "correct_action": "rerun",
+    "agent_hypothesis": "environment",
+    "agent_action": "rerun",
+    "evidence": "\"status\": \"error\", \"assertion\": \"stand_error\" with \"error\": \"status=error, assertion=stand_error: POST /chat -> 500 (ANTHROPIC_API_KEY blanked in the stand .env)\"",
+    "confidence": "high",
+    "agrees": true,
+    "action_agrees": true,
+    "model": "claude-haiku-5-5"
+  }
+]
