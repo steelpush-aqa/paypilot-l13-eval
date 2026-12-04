@@ -1,0 +1,62 @@
+{
+  "prompt_version": "base.v1",
+  "set_hash": "89c7a321a900",
+  "profile": "clean",
+  "judge_model": "not-used",
+  "rubric_version": "rubric.v1",
+  "elapsed": 2.8,
+  "set": "l04",
+  "gate": "daily",
+  "case_filter": [
+    "RET-107"
+  ],
+  "stand_prompt_label": "base.v1",
+  "ran_at": "2026-12-03T09:17:28+00:00",
+  "gate_mode": "full",
+  "l11_required": true,
+  "passed": 0,
+  "failed": 1,
+  "errors": 0,
+  "skipped": 0,
+  "total": 1,
+  "machine": {
+    "agent_calls": 1,
+    "tokens_in": 4899,
+    "tokens_out": 115,
+    "tokens_total": 5014,
+    "cost_usd": 0.0
+  },
+  "unit_tests": {
+    "l11_dir": "/course/l11",
+    "manual": {
+      "exit_code": 0,
+      "passed": 6,
+      "failed": 0,
+      "summary": "6 passed in 0.02s"
+    },
+    "generated": {
+      "exit_code": 0,
+      "passed": 69,
+      "failed": 0,
+      "summary": "69 passed in 0.11s"
+    }
+  },
+  "exit_code": 1,
+  "cases": [
+    {
+      "id": "RET-107",
+      "set": "l04",
+      "layer": "retrieval",
+      "gate": "daily",
+      "status": "fail",
+      "assertion": "contains",
+      "passed": false,
+      "skipped": false,
+      "level": 3,
+      "detail": "'30' not in the answer",
+      "checks": [],
+      "trace_file": "reports/traces/20261203T091725Z/RET-107.json",
+      "answer": "According to Verta's documentation, the chargeback window for **fraud_card_not_present** is **120 days**, counted from the transaction date. A dispute cannot be opened after this window closes."
+    }
+  ]
+}
