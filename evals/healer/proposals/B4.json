@@ -1,0 +1,18 @@
+{
+  "build_id": "B4",
+  "case_id": "LIM-003",
+  "label": "real_defect",
+  "correct_action": "fix_system",
+  "hypothesis": "real_defect",
+  "action": "fix_system",
+  "proposal": {
+    "target": "check_limits tool implementation (limits module, the function that builds the monthly_remaining_eur field)",
+    "change": "Compute monthly_remaining_eur as monthly_limit_eur minus monthly_spent_eur instead of reusing daily_remaining_eur, which is the D22 regression.",
+    "diff_preview": "- \"monthly_remaining_eur\": daily_remaining_eur,\n+ \"monthly_remaining_eur\": monthly_limit_eur - monthly_spent_eur,",
+    "needs_human": false,
+    "risk": "Any caller that depends on monthly_remaining_eur equalling the daily figure, or on the D22 profile's behaviour, will change. The trace also shows the tool was called with CUS-0010 while the case targets CUS-0003, so confirm the customer ID wiring is correct before merging.",
+    "touches_surface": "system",
+    "blocked_by_boundary": false
+  },
+  "model": "claude-haiku-5-5"
+}

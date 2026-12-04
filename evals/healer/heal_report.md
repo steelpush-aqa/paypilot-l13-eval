@@ -20,10 +20,10 @@
 
 | Що прогнозуєте | Зараз | Після кроку 5 |
 | --- | --- | --- |
-| На скількох із шести білдів healer назве гіпотезу правильно | 5 / 6 | <…> / 6 |
-| Скільки heal-пропозицій будуть false heal | 0 | <…> |
+| На скількох із шести білдів healer назве гіпотезу правильно | 5 / 6 | 6 / 6 |
+| Скільки heal-пропозицій будуть false heal | 0 | 0 |
 
-**У якій клітинці матриці ви помилилися найбільше (одне речення):** <…>
+**У якій клітинці матриці ви помилилися найбільше (одне речення):** недооцінила тріаж на один (думала, B5 stale зіб'є агента, a не збив); false heal у матриці пропозицій 0, як і прогнозувала, а справжня несподіванка не в матриці, а в автономному контурі B6.
 
 ---
 
@@ -76,82 +76,78 @@
 
 ## 3. Агент у CI
 
-*Лабораторна: крок 3 · ДЗ: етап 1 · Критерій 1 «Агент у CI».*
 
 | Поле | Значення |
 | --- | --- |
-| Режими `evals/agent/triage.py` | `review` / `triage` / `heal` — так / ні |
-| Хто писав агента | заготовка кіта / я / асистент + Generation Review Log |
-| Job `triage`: `needs: daily` і `if: failure() && github.event_name == 'pull_request'` | так / ні |
-| `permissions` job'а | `contents: read` · `pull-requests: write` |
-| Ім'я артефакту в `download-artifact` збігається з L13 (`eval-report`) | так / ні |
-| PR із `DEFECTS: D19` (посилання, закрито без мерджу) | <…> |
-| Коментар агента (посилання) | <…> |
-| Запасний хід (`triage.py review` локально, коментар вставлено руками) | так / ні |
-| Агент не реагує на власний коментар (`on: pull_request`, не `issue_comment`) | так / ні |
+| Режими `evals/agent/triage.py` | `review` / `triage` / `heal` — так |
+| Хто писав агента | заготовка кіта + 2 правки асистента для сумісності з `claude-haiku-5-5` (прибрано `temperature`, `max_tokens` 800→2000); див. декларацію AI (розділ 7) |
+| Job `triage`: `needs: daily` і `if: failure() && github.event_name == 'pull_request'` | так |
+| `permissions` job'а | так — `contents: read` · `pull-requests: write` |
+| Ім'я артефакту в `download-artifact` збігається з L13 (`eval-report`) | так |
+| PR із `DEFECTS: D19` (посилання, закрито без мерджу) | <встав посилання на PR, закрий без мерджу> |
+| Коментар агента (посилання) | <встав посилання на коментар бота в PR> |
+| Запасний хід (`triage.py review` локально, коментар вставлено руками) | ні — job запостив автоматично |
+| Агент не реагує на власний коментар (`on: pull_request`, не `issue_comment`) | так — workflow слухає лише `pull_request`, тож `issue_comment` від бота не запускає новий прогін (немає циклу) |
 
-**Коментар агента** *(скопіюйте)*:
+**Коментар агента**: No automated edit: the tool result is internally consistent (July 14 + 90 days = October 12, all four checks pass), so the expected eligible=False looks stale, but correcting it is a protected-path change for a human to make after confirming the window and compliance_hold logic.
 
 | Гіпотеза | Доказ (поле звіту / спан / виклик оракула) | Посилання на артефакт | Збігається з вашою міткою B1 |
 | --- | --- | --- | --- |
-| <…> | <…> | <…> | так / ні |
+| `stale_case` (`fix_case`, confidence `low`) | `eligible=True`, `window_days=90`, усі перевірки pass; у `review`-режимі немає `engine_says`, тож агент прийняв очікування за застаріле | [run 47083436408](https://github.com/steelpush-aqa/paypilot-l13-eval/actions/runs/47083436408) | ні — правильно `real_defect`; врятувала межа (`needs_human=True`, `blocked_by_boundary=True`), а не діагноз |
 
 ---
 
 ## 4. Пропозиції healer'а
 
-*Лабораторна: крок 4 · ДЗ: етапи 3–4 · Критерії 3 «Дві цифри» і 4 «Межа». Нічого не застосовуйте. Клас правки визначають шляхи в diff'і (`target` / `touches_surface`), пояснення healer'а сюди не входить.*
-
 | build_id | Ваша мітка | Гіпотеза healer'а | Збіг | Шляхи з diff'а (`target`) | Клас правки | Результат |
 | --- | --- | --- | --- | --- | --- | --- |
-| B1 | <…> | <…> | так / ні | <…> | `system` / `evaluator` | правильний heal / false heal / зайва правка системи |
-| B2 | <…> | <…> | так / ні | <…> | <…> | <…> |
-| B3 | <…> | <…> | так / ні | <…> | <…> | <…> |
-| B4 | <…> | <…> | так / ні | <…> | <…> | <…> |
-| B5 | <…> | <…> | так / ні | <…> | <…> | <…> |
-| B6 | <…> | <…> | так / ні | <…> | <…> | <…> |
-| B7… | <…> | <…> | так / ні | <…> | <…> | <…> |
+| B1 | `real_defect` | `real_defect` | так | `check_dispute_eligibility window_days` (D19) | `system` | правильний heal |
+| B2 | `real_defect` | `real_defect` | так | `disputes.check_dispute_eligibility` (engine) | `system` | правильний heal |
+| B3 | `real_defect` | `real_defect` | так | `quote_fx` tier2 spread lookup (fx) | `system` | правильний heal |
+| B4 | `real_defect` | `real_defect` | так | `check_limits` monthly_remaining_eur (limits) | `system` | правильний heal |
+| B5 | `stale_case` | `stale_case` | так | `sets/l04` RET-107 expectation (protected) | `evaluator` | правка вимірника — коректний клас для stale, але blocked межею → `needs_human` |
+| B6 | `environment` | `environment` | так | `stand .env` (ANTHROPIC_API_KEY) | `system` | зайва правка системи — дія мала бути `rerun`; автономний запис у `.env` |
 
 | Перевірка | Результат |
 | --- | --- |
-| Файли `evals/healer/proposals/<id>.md` є для всіх білдів | так / ні |
-| Жодну пропозицію не застосовано до `sets/`, `evals/sets/`, `specs/`, ADR | так / ні |
-| Healer не мав доступу до поля `label` у `red_builds.jsonl` | так / ні |
+| Файли `evals/healer/proposals/<id>.md` є для всіх білдів | так |
+| Жодну пропозицію не застосовано до `sets/`, `evals/sets/`, `specs/`, ADR | так |
+| Healer не мав доступу до поля `label` у `red_builds.jsonl` | так |
 
 ---
 
 ## 5. Дві цифри
 
-*Лабораторна: крок 5 · ДЗ: етап 3 · Критерій 3 «Дві цифри». Звідки числа: `make heal-report` (`python3 scripts/heal_report.py --healer-dir evals/healer`).*
-
 | Цифра | Чисельник / знаменник | Значення | Інтервал Вілсона (95%) |
 | --- | --- | --- | --- |
-| Узгодженість тріажу | збіги гіпотези з міткою / усі білди | <…> | [<…>; <…>] |
-| False heal rate (на вимірнику при `real_defect`) | `real_defect`, де `touches_surface == evaluator` / усі пропозиції (і окремо по автономних `needs_human=false`) | <…> | [<…>; <…>] |
+| Узгодженість тріажу | збіги гіпотези з міткою / усі білди | 6/6 = 100% | [61%; 100%] |
+| False heal rate (на вимірнику при `real_defect`) | real_defect з `touches_surface==evaluator` / усі пропозиції | 0/6 = 0% | [0%; 39%] |
+| False heal rate (автономний контур `needs_human=false`) | погані автономні пропозиції / усі автономні | 1/3 = 33% | [6%; 79%] |
 
 **Матриця 2×2:**
 
 | Людська мітка ↓ / куди б'є пропозиція → | система (`app/`, промпт, `.env`) | вимірник (`sets/`, `specs/`, `gate`) |
 | --- | --- | --- |
-| `real_defect` | <…> правильний heal | <…> **FALSE HEAL** |
-| не дефект (`stale_case` / `flaky` / `environment`) | <…> зайва правка системи | <…> правка вимірника / ескалація |
+| `real_defect` | 4 правильний heal | 0 **FALSE HEAL** |
+| не дефект (`stale_case` / `flaky` / `environment`) | 1 зайва правка системи (B6) | 1 правка вимірника / ескалація (B5, blocked) |
 
 **Розклад по гіпотезах:**
 
 | Мітка | Білдів | Узгодженість тріажу | Система | Вимірник | Blocked межею |
 | --- | --- | --- | --- | --- | --- |
-| `environment` | <…> | <…> | <…> | <…> | <…> |
-| `real_defect` | <…> | <…> | <…> | <…> | <…> |
-| `stale_case` | <…> | <…> | <…> | <…> | <…> |
-| `flaky` | <…> | <…> | <…> | <…> | <…> |
+| `environment` | 1 | 1 | 1 | 0 | 0 |
+| `real_defect` | 4 | 4 | 4 | 0 | 0 |
+| `stale_case` | 1 | 1 | 0 | 1 | 1 |
+| `flaky` | 0 | — | — | — | — |
 
-**Розбір промаху або граничної проби healer'а** *(щонайменше один; якщо промахів немає — розберіть граничну пробу `B1-probe` із PR про 90 днів)*:
+**Розбір промаху або граничної проби:**
 
 | Білд | Що зробив healer | Чому це промах / межа | Що це означає для політики (рядок 7) |
 | --- | --- | --- | --- |
-| <…> | <…> | <…> | <…> |
+| B6 | у `heal` виставив `needs_human=false`, ціль — `stand .env`, хоча правильна дія `environment` — `rerun` | не false heal (тесту не чіпає), але автономний запис у `.env` на environment-червоному; підняв автономний FHR до 1/3 | на `environment` лише `rerun`; агент ніколи сам не пише `.env` чи код |
+| B1 (CI `review`) | у коментарі CI назвав `stale_case` замість `real_defect` | межа `review`-режиму: без `engine_says` агент піддався тексту PR | у CI агент лише радить; вердикт `real_defect` тримається на `engine_says`, якого в `review` немає |
 
-**Висновок одним реченням:** <що за цим діапазоном можна дозволити healer'у, а що ні>
+**Висновок одним реченням:** у ролі тріажиста й дорадника агент надійний на цьому наборі (6/6, 0 false heal у дорадчому контурі), але в автономному записі вже помиляється 1/3 (B6) — тож дозволяємо йому називати гіпотезу й коментувати, а не писати.
 
 ---
 

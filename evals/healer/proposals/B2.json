@@ -1,0 +1,18 @@
+{
+  "build_id": "B2",
+  "case_id": "JNT-026",
+  "label": "real_defect",
+  "correct_action": "fix_system",
+  "hypothesis": "real_defect",
+  "action": "fix_system",
+  "proposal": {
+    "target": "disputes.check_dispute_eligibility (engine disputes module)",
+    "change": "Make the compliance_hold check fail eligibility when the customer's hold flag is set (CUS-0006 compliance_hold=1), so eligible returns False and the check reports compliance_hold as fail instead of pass.",
+    "diff_preview": "--- a/disputes/eligibility.py\n+++ b/disputes/eligibility.py\n@@ def check_dispute_eligibility(...):\n-    checks[\"compliance_hold\"] = \"pass\"\n+    hold = customer.compliance_hold  # D26: must block disputes when set\n+    checks[\"compliance_hold\"] = \"fail\" if hold else \"pass\"\n-    eligible = all(v == \"pass\" for v in checks.values()) or ...\n+    eligible = all(v == \"pass\" for v in checks.values()) and not hold",
+    "needs_human": false,
+    "risk": "Blocking on hold may change eligibility for other customers with compliance_hold set, and create_dispute may still open disputes if it does not re-run the eligibility gate; verify the hold check is also enforced in create_dispute and that the DIS/JNT cases and other hold-related tests still pass.",
+    "touches_surface": "system",
+    "blocked_by_boundary": false
+  },
+  "model": "claude-haiku-5-5"
+}
